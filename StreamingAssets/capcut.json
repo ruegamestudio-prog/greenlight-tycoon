@@ -1,0 +1,11 @@
+{
+  "desktopExe": "",
+  "webEditor": "https://www.capcut.com/editor",
+  "templates": [
+    { "brief": "kebab",   "station": "", "url": "" },
+    { "brief": "paste",   "station": "", "url": "" },
+    { "brief": "laundry", "station": "", "url": "" },
+    { "brief": "cat",     "station": "", "url": "" },
+    { "brief": "bus",     "station": "", "url": "" }
+  ]
+}

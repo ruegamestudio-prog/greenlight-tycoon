@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenlight Tycoon</title>
+<link rel="icon" href="TemplateData/favicon.ico">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8edf2; font-family: system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  #unity-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; background: #0b0f14; outline: none; }
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0b0f14; transition: opacity .4s; }
+  #loader h1 { margin: 0; font-size: clamp(28px, 5vw, 56px); letter-spacing: .04em; font-weight: 800; }
+  #loader h1 span { color: #3ddc84; }
+  #loader p { margin: 0; opacity: .65; font-size: 15px; text-align: center; max-width: 520px; padding: 0 20px; line-height: 1.5; }
+  #bar { width: min(420px, 70vw); height: 8px; border-radius: 4px; background: #1d2630; overflow: hidden; }
+  #fill { width: 0; height: 100%; background: #3ddc84; transition: width .2s; }
+  #pct { font-variant-numeric: tabular-nums; opacity: .8; font-size: 14px; }
+  #err { color: #ff6b6b; display: none; }
+  #fs { position: fixed; right: 12px; bottom: 12px; z-index: 5; background: rgba(20,28,36,.8); color: #e8edf2; border: 1px solid #2c3a48; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; display: none; }
+  #fs:hover { background: rgba(40,56,72,.9); }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loader">
+  <h1>GREENLIGHT <span>TYCOON</span></h1>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="pct">Yükleniyor… 0%</div>
+  <p>İlk açılış ~50 MB indirir, biraz sürebilir. En iyi deneyim için bilgisayarda Chrome / Edge kullanın.<br>
+     Bağımsız bir yarışma projesidir; CapCut veya ByteDance ile bağlantılı değildir.</p>
+  <p id="err"></p>
+</div>
+<button id="fs" onclick="window.glInstance && window.glInstance.SetFullscreen(1)">⛶ Tam ekran</button>
+<script>
+  var canvas = document.getElementById("unity-canvas");
+  var fill = document.getElementById("fill"), pct = document.getElementById("pct"), loader = document.getElementById("loader");
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    document.querySelector("#loader p").innerHTML = "Bu oyun bilgisayar için tasarlandı; telefonda yavaş açılabilir veya çalışmayabilir.<br>Bağımsız bir yarışma projesidir; CapCut veya ByteDance ile bağlantılı değildir.";
+  }
+  var config = {
+    dataUrl: "Build/WebGL.data",
+    frameworkUrl: "Build/WebGL.framework.js",
+    codeUrl: "Build/WebGL.wasm",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Garage Films",
+    productName: "Greenlight Tycoon",
+    productVersion: "1.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+  };
+  var s = document.createElement("script");
+  s.src = "Build/WebGL.loader.js";
+  s.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      fill.style.width = (p * 100) + "%";
+      pct.textContent = "Yükleniyor… " + Math.round(p * 100) + "%";
+    }).then(function (inst) {
+      window.glInstance = inst;
+      loader.style.opacity = 0;
+      setTimeout(function () { loader.style.display = "none"; }, 450);
+      document.getElementById("fs").style.display = "block";
+      canvas.focus();
+    }).catch(function (m) {
+      var e = document.getElementById("err");
+      e.style.display = "block";
+      e.textContent = "Oyun açılamadı: " + m;
+    });
+  };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
