@@ -34,6 +34,17 @@
   <p class="note" id="sim"></p>
   <p id="err"></p>
 </div>
+<script>
+  // Browsers keep audio suspended until the first click or key press. Unity's audio keeps calling resume() until then,
+  // and every early call prints "AudioContext was not allowed to start" (about 2-3 a second). Skip the calls that cannot
+  // succeed; Unity's own resume on the first gesture still runs, so sound starts on the first click as before.
+  (function () {
+    var AC = window.AudioContext || window.webkitAudioContext, ua = navigator.userActivation;
+    if (!AC || !ua || !AC.prototype.resume) return;
+    var resume = AC.prototype.resume;
+    AC.prototype.resume = function () { return ua.hasBeenActive ? resume.apply(this, arguments) : Promise.resolve(); };
+  })();
+</script>
 <button id="fs" onclick="window.glInstance && window.glInstance.SetFullscreen(1)"></button>
 <script>
   // Anonymous competition page: no studio, school or personal names, no links out. Bilingual by browser language.
