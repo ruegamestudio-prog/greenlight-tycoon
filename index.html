@@ -21,6 +21,8 @@
   #err { color: #f87171; display: none; }
   #fs { position: fixed; right: 12px; bottom: 12px; z-index: 5; background: rgba(18,18,25,.85); color: #e8edf2; border: 1px solid #262633; border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; display: none; min-height: 40px; }
   #fs:hover { background: rgba(38,38,51,.95); }
+  #chal { position: fixed; left: 12px; bottom: 12px; z-index: 5; background: rgba(18,18,25,.85); color: #00cae0; border: 1px solid #262633; border-radius: 8px; padding: 0 12px; font-size: 13px; line-height: 40px; min-height: 40px; text-decoration: none; }
+  #chal:hover { background: rgba(38,38,51,.95); }
 </style>
 </head>
 <body>
@@ -45,22 +47,23 @@
     AC.prototype.resume = function () { return ua.hasBeenActive ? resume.apply(this, arguments) : Promise.resolve(); };
   })();
 </script>
+<a id="chal" href="challenge/" target="_blank" rel="noopener"></a>
 <button id="fs" onclick="window.glInstance && window.glInstance.SetFullscreen(1)"></button>
 <script>
-  // Anonymous competition page: no studio, school or personal names, no links out. Bilingual by browser language.
+  // Anonymous competition page: no studio, school or personal names, no links out (challenge/ is part of this page). Bilingual by browser language.
   var tr = /^tr/i.test(navigator.language || "");
   var T = tr ? {
     tag: "Öğrenci konsepti · Young Ones 2027 · CapCut brifi",
     load: "Yükleniyor… ", desk: "Masaüstü tarayıcı önerilir (Chrome / Edge). İlk açılış yaklaşık 50 MB indirir.",
     mobile: "Bu oyun bilgisayar için tasarlandı; telefonda yavaş açılabilir veya çalışmayabilir. Masaüstü tarayıcı önerilir.",
     sim: "Simülasyon beyanı: oyundaki yapay zekâ üretimleri prosedürel simülasyondur. Gerçek yapay zekâ çalışmaz, ses klonlanmaz, CapCut'a bağlanılmaz. CapCut veya ByteDance ile resmî bağlantısı yoktur.",
-    fs: "⛶ Tam ekran", err: "Oyun açılamadı: "
+    fs: "⛶ Tam ekran", chal: "CapCut Challenge kartları →", err: "Oyun açılamadı: "
   } : {
     tag: "Student concept · Young Ones 2027 · CapCut brief",
     load: "Loading… ", desk: "A desktop browser is recommended (Chrome / Edge). The first visit downloads about 50 MB.",
     mobile: "This game is designed for computers; on a phone it may load slowly or not run. A desktop browser is recommended.",
     sim: "Simulation notice: the AI output in the game is a procedural simulation. No real AI runs, no voice is cloned and nothing connects to CapCut. Not affiliated with CapCut or ByteDance.",
-    fs: "⛶ Fullscreen", err: "The game could not start: "
+    fs: "⛶ Fullscreen", chal: "CapCut Challenge cards →", err: "The game could not start: "
   };
   document.documentElement.lang = tr ? "tr" : "en";
   document.getElementById("tag").textContent = T.tag;
@@ -68,6 +71,7 @@
   document.getElementById("desk").textContent = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? T.mobile : T.desk;
   document.getElementById("sim").textContent = T.sim;
   document.getElementById("fs").textContent = T.fs;
+  document.getElementById("chal").textContent = T.chal;
   var canvas = document.getElementById("unity-canvas");
   var fill = document.getElementById("fill"), pct = document.getElementById("pct"), loader = document.getElementById("loader");
   var config = {

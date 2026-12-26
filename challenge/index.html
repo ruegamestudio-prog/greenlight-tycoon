@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CapCut Tycoon · Challenge</title><style>
+@font-face{font-family:Exo;src:url(fonts/Exo2-Bold.ttf);font-weight:700}
+@font-face{font-family:Exo;src:url(fonts/Exo2-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Exo;src:url(fonts/Exo2-Regular.ttf);font-weight:400}
+@font-face{font-family:Orb;src:url(fonts/Orbitron.ttf)}
+:root{color-scheme:dark}
+body{margin:0;background:#07090d;color:#e9eef3;font-family:Exo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:56px 24px 72px}
+.k{font-family:Orb;letter-spacing:4px;color:#00cae0;font-size:15px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:14px 0 14px;letter-spacing:-1px;text-wrap:balance}
+p.lead{font-size:20px;line-height:1.5;color:#b9c3ce;max-width:720px;margin:0;text-wrap:pretty}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0;margin:36px 0 40px;list-style:none;counter-reset:s}
+ol li{background:#10151c;border-radius:14px;padding:18px 18px 18px 56px;position:relative;font-size:17px;line-height:1.45;counter-increment:s}
+ol li::before{content:counter(s);position:absolute;left:18px;top:16px;font-family:Orb;color:#00cae0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.grid a{display:block;border-radius:14px;overflow:hidden;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px;transition-property:transform;transition-duration:150ms}
+.grid a:hover{transform:translateY(-3px)}
+.grid img{display:block;width:100%;height:auto}
+.lang{float:right;font-family:Orb;font-size:13px;letter-spacing:2px}
+.lang button{background:none;border:1px solid #2c3642;color:#cfd8e1;border-radius:8px;padding:9px 12px;min-height:40px;cursor:pointer;font:inherit}
+.lang button[aria-pressed=true]{border-color:#00cae0;color:#00cae0}
+footer{margin-top:44px;font-size:14px;color:#6f7b88;line-height:1.6}
+a.play{color:#00cae0}
+</style></head><body><main>
+<div class="lang"><button data-l="en">EN</button> <button data-l="tr">TR</button></div>
+<div class="k">CAPCUT TYCOON · CHALLENGE</div>
+<h1 data-en="Same brief. Your take." data-tr="Aynı brif. Senin yorumun.">Same brief. Your take.</h1>
+<p class="lead" data-en="The five clients from the game, as real briefs. Pick one, make it in CapCut, post it. Then see how other people solved the same brief." data-tr="Oyundaki beş müşteri, gerçek brif olarak. Birini seç, CapCut'ta üret, paylaş. Sonra aynı brifi başkalarının nasıl çözdüğüne bak.">The five clients from the game, as real briefs.</p>
+<ol>
+<li data-en="Play the brief in the game, or just read the card." data-tr="Brifi oyunda oyna ya da sadece kartı oku.">Play the brief in the game, or just read the card.</li>
+<li data-en="Make the poster, a trailer of 15 s or less and the voice in CapCut." data-tr="Afişi, en fazla 15 saniyelik fragmanı ve sesi CapCut'ta yap.">Make the poster, a trailer and the voice in CapCut.</li>
+<li data-en="Post it with #CapCutTycoonChallenge and the card number." data-tr="#CapCutTycoonChallenge etiketi ve kart numarasıyla paylaş.">Post it with #CapCutTycoonChallenge.</li>
+</ol>
+<div class="grid" id="grid"></div>
+<footer data-en="Download a card: click it. A student concept for the Young Ones 2027 CapCut brief. Not affiliated with CapCut. The challenge is a proposal: no community results exist yet." data-tr="Kartı indirmek için tıkla. Young Ones 2027 CapCut brifi için öğrenci konsepti. CapCut ile bağlantılı değildir. Challenge bir öneri: henüz topluluk sonucu yok.">A student concept. Not affiliated with CapCut.</footer>
+<p><a class="play" href="../" data-en="← Play the game" data-tr="← Oyunu oyna">← Play the game</a></p>
+</main><script>
+const ids=["kebab","paste","laundry","cat","bus"];
+function set(l){document.documentElement.lang=l;
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ document.getElementById('grid').innerHTML=ids.map((id,i)=>'<a href="cards/'+(i+1)+'-'+id+'-'+l+'.png" download><img loading="lazy" width="1080" height="1920" alt="Brief '+(i+1)+'" src="cards/'+(i+1)+'-'+id+'-'+l+'.png"></a>').join('');}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));
+set((navigator.language||'en').toLowerCase().startsWith('tr')?'tr':'en');
+</script></body></html>
