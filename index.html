@@ -12,6 +12,7 @@
   #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #08080d; transition: opacity .4s; padding: 0 20px; }
   #loader h1 { margin: 0; font-size: clamp(28px, 5vw, 56px); letter-spacing: .04em; font-weight: 800; text-wrap: balance; text-align: center; }
   #loader h1 span { color: #00cae0; }
+  #loader .idea { opacity: 1; font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; line-height: 1.3; max-width: 760px; text-wrap: balance; }
   #loader .tag { margin: 0; color: #00cae0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   #loader p { margin: 0; opacity: .7; font-size: 15px; text-align: center; max-width: 560px; line-height: 1.55; text-wrap: pretty; }
   #loader .note { opacity: .5; font-size: 13px; }
@@ -23,6 +24,20 @@
   #fs:hover { background: rgba(38,38,51,.95); }
   #chal { position: fixed; left: 12px; bottom: 12px; z-index: 5; background: rgba(18,18,25,.85); color: #00cae0; border: 1px solid #262633; border-radius: 8px; padding: 0 12px; font-size: 13px; line-height: 40px; min-height: 40px; text-decoration: none; }
   #chal:hover { background: rgba(38,38,51,.95); }
+  /* phones: the game needs a computer, so nothing heavy is downloaded; the film and the challenge cards work here */
+  #gate { position: fixed; inset: 0; z-index: 9; overflow-y: auto; background: #08080d; display: none; }
+  #gate .in { box-sizing: border-box; max-width: 520px; min-height: 100%; margin: 0 auto; padding: 32px 20px 40px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  #gate .tag { margin: 0; color: #00cae0; font-size: 13px; font-weight: 700; line-height: 1.5; }
+  #gate h1 { margin: 0; font-size: 38px; line-height: 1.05; font-weight: 800; letter-spacing: .01em; }
+  #gate h1 span { color: #00cae0; }
+  #gate h2 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+  #gate p { margin: 0; font-size: 16px; line-height: 1.55; color: #b9c3ce; text-wrap: pretty; }
+  #gate video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; outline: 1px solid rgba(255,255,255,.1); outline-offset: -1px; }
+  #gate a, #gate button { box-sizing: border-box; display: block; width: 100%; min-height: 52px; padding: 14px 16px; border-radius: 12px; border: 1px solid #2c3642; background: #12121a; color: #e8edf2; font: 600 16px/1.4 system-ui, "Segoe UI", sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+  #gate a:focus-visible, #gate button:focus-visible { outline: 2px solid #00cae0; outline-offset: 2px; }
+  #gate .main { background: #00cae0; border-color: #00cae0; color: #06181b; }
+  #gate .quiet { background: none; border-color: transparent; color: #9aa5b1; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+  #gate .note { font-size: 13px; color: #8b96a2; }
 </style>
 </head>
 <body>
@@ -30,6 +45,7 @@
 <div id="loader">
   <p class="tag" id="tag"></p>
   <h1>CAPCUT <span>TYCOON</span></h1>
+  <p class="idea" id="idea"></p>
   <div id="bar"><div id="fill"></div></div>
   <div id="pct">0%</div>
   <p id="desk"></p>
@@ -47,6 +63,17 @@
     AC.prototype.resume = function () { return ua.hasBeenActive ? resume.apply(this, arguments) : Promise.resolve(); };
   })();
 </script>
+<div id="gate"><div class="in">
+  <p class="tag" id="gtag"></p>
+  <h1>CAPCUT <span>TYCOON</span></h1>
+  <h2 id="gidea"></h2>
+  <p id="gdesk"></p>
+  <button class="main" id="gcopy"></button>
+  <video id="gfilm" controls playsinline preload="none"></video>
+  <a id="gchal" href="challenge/"></a>
+  <button class="quiet" id="gany"></button>
+  <p class="note" id="gsim"></p>
+</div></div>
 <a id="chal" href="challenge/" target="_blank" rel="noopener"></a>
 <button id="fs" onclick="window.glInstance && window.glInstance.SetFullscreen(1)"></button>
 <script>
@@ -54,21 +81,26 @@
   var tr = /^tr/i.test(navigator.language || "");
   var T = tr ? {
     tag: "Öğrenci konsepti · Young Ones 2027 · CapCut brifi",
-    load: "Yükleniyor… ", desk: "Masaüstü tarayıcı önerilir (Chrome / Edge). İlk açılış yaklaşık 50 MB indirir.",
-    mobile: "Bu oyun bilgisayar için tasarlandı; telefonda yavaş açılabilir veya çalışmayabilir. Masaüstü tarayıcı önerilir.",
+    idea: "Stüdyoya ihtiyacın yok. CapCut'ın var.",
+    load: "Yükleniyor… ", desk: "Masaüstü tarayıcı önerilir (Chrome / Edge). İlk açılış yaklaşık 12 MB indirir.",
+    gdesk: "Bu oyun bilgisayar için yapıldı. Bu sayfayı masaüstünde aç; filmi ve Challenge kartlarını burada görebilirsin.",
+    gcopy: "Masaüstünde açmak için linki kopyala", gcopied: "Link kopyalandı ✓", gchal: "CapCut Challenge kartları (9:16)", gany: "Yine de burada aç (yaklaşık 12 MB)", film: "film/case-film-tr.mp4",
     sim: "Simülasyon beyanı: oyundaki yapay zekâ üretimleri prosedürel simülasyondur. Gerçek yapay zekâ çalışmaz, ses klonlanmaz, CapCut'a bağlanılmaz. CapCut veya ByteDance ile resmî bağlantısı yoktur.",
     fs: "⛶ Tam ekran", chal: "CapCut Challenge kartları →", err: "Oyun açılamadı: "
   } : {
     tag: "Student concept · Young Ones 2027 · CapCut brief",
-    load: "Loading… ", desk: "A desktop browser is recommended (Chrome / Edge). The first visit downloads about 50 MB.",
-    mobile: "This game is designed for computers; on a phone it may load slowly or not run. A desktop browser is recommended.",
+    idea: "You don't need a studio. You have CapCut.",
+    load: "Loading… ", desk: "A desktop browser is recommended (Chrome / Edge). The first visit downloads about 12 MB.",
+    gdesk: "This game is made for a computer. Open this page on a desktop; the film and the Challenge cards work right here.",
+    gcopy: "Copy the link for your desktop", gcopied: "Link copied ✓", gchal: "CapCut Challenge cards (9:16)", gany: "Open it here anyway (about 12 MB)", film: "film/case-film-en.mp4",
     sim: "Simulation notice: the AI output in the game is a procedural simulation. No real AI runs, no voice is cloned and nothing connects to CapCut. Not affiliated with CapCut or ByteDance.",
     fs: "⛶ Fullscreen", chal: "CapCut Challenge cards →", err: "The game could not start: "
   };
   document.documentElement.lang = tr ? "tr" : "en";
   document.getElementById("tag").textContent = T.tag;
   document.getElementById("pct").textContent = T.load + "0%";
-  document.getElementById("desk").textContent = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? T.mobile : T.desk;
+  document.getElementById("idea").textContent = T.idea;
+  document.getElementById("desk").textContent = T.desk;
   document.getElementById("sim").textContent = T.sim;
   document.getElementById("fs").textContent = T.fs;
   document.getElementById("chal").textContent = T.chal;
@@ -84,6 +116,7 @@
     productVersion: "1.0.0",
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
   };
+  function start() {
   var s = document.createElement("script");
   s.src = "Build/WebGL.loader.js";
   s.onload = function () {
@@ -103,6 +136,20 @@
     });
   };
   document.body.appendChild(s);
+  }
+  var phone = /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) || Math.min(window.innerWidth, screen.width) < 700;
+  if (phone && !/[?&]glauto/.test(location.search)) {
+    var $ = function (id) { return document.getElementById(id); }, gate = $("gate"), film = $("gfilm");
+    $("gtag").textContent = T.tag; $("gidea").textContent = T.idea; $("gdesk").textContent = T.gdesk; $("gchal").textContent = T.gchal;
+    $("gany").textContent = T.gany; $("gsim").textContent = T.sim; $("gcopy").textContent = T.gcopy;
+    film.src = T.film; film.poster = "film/poster-" + (tr ? "tr" : "en") + ".jpg"; film.onerror = function () { film.style.display = "none"; };
+    $("chal").style.display = loader.style.display = "none"; gate.style.display = "block";
+    $("gcopy").onclick = function () {
+      var ok = function () { $("gcopy").textContent = T.gcopied; }, manual = function () { window.prompt(T.gcopy, location.href); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(location.href).then(ok, manual); else manual();
+    };
+    $("gany").onclick = function () { film.pause(); gate.style.display = "none"; loader.style.display = "flex"; $("chal").style.display = ""; start(); };
+  } else start();
 </script>
 </body>
 </html>
